@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Google Ads report: 2024 vs 2025</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --text:#e9eef7;
+      --muted:#a9b4c7;
+      --line:#263247;
+      --good:#2ee59d;
+      --bad:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1200px 800px at 15% 10%, rgba(106,168,255,.18), transparent 55%),
+                  radial-gradient(1000px 700px at 90% 30%, rgba(46,229,157,.12), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{padding:28px 18px 16px;max-width:1100px;margin:0 auto}
+    h1{margin:0 0 6px;font-size:28px;letter-spacing:.2px}
+    .sub{color:var(--muted);font-size:14px;line-height:1.4}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 18px 28px}
+
+    .grid{display:grid;gap:14px}
+    .tiles{grid-template-columns:repeat(12,1fr)}
+    .tile{grid-column:span 3;background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+    .kpi-title{color:var(--muted);font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+    .kpi-main{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
+    .kpi-value{font-size:22px;font-weight:800}
+    .kpi-yoy{font-size:12px;font-weight:700;padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+    .kpi-yoy.good{color:var(--good)}
+    .kpi-yoy.bad{color:var(--bad)}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+    .card h2{margin:0 0 10px;font-size:16px}
+
+    .charts{grid-template-columns:repeat(12,1fr);margin-top:14px}
+    .chart{grid-column:span 12}
+
+    .legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--muted);font-size:13px;margin-top:10px}
+    .dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+
+    ul{margin:10px 0 0 18px;color:var(--muted)}
+    li{margin:6px 0}
+
+    footer{max-width:1100px;margin:0 auto;padding:0 18px 22px;color:var(--muted);font-size:12px}
+
+    @media (max-width: 980px){
+      .tile{grid-column:span 6}
+      h1{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meziroční report Google Ads: 2024 vs 2025</h1>
+    <div class="sub">Interaktivní graf výkonu po měsících: <b>tržby</b> (CZK) a <b>PNO</b> (%) se srovnáním roku 2024 (poloprůhledně). Tooltipy obsahují hodnoty pro oba roky.</div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- KPI tiles -->
+    <section class="grid tiles">
+      <div class="tile">
+        <div class="kpi-title">Tržby</div>
+        <div class="kpi-main">
+          <div class="kpi-value">13&nbsp;689&nbsp;251 Kč</div>
+          <div class="kpi-yoy bad">−2,2 % YoY</div>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="kpi-title">Prodeje (hard konverze)</div>
+        <div class="kpi-main">
+          <div class="kpi-value">4&nbsp;469</div>
+          <div class="kpi-yoy good">+12,1 % YoY</div>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="kpi-title">Náklady</div>
+        <div class="kpi-main">
+          <div class="kpi-value">2&nbsp;502&nbsp;682 Kč</div>
+          <div class="kpi-yoy good">−4,2 % YoY</div>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="kpi-title">PNO (náklady / tržby)</div>
+        <div class="kpi-main">
+          <div class="kpi-value">18,28 %</div>
+          <div class="kpi-yoy good">−0,38 p. b.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive chart -->
+    <section class="grid charts">
+      <article class="card chart">
+        <h2>Výkon po měsících: tržby &amp; PNO (2024 vs 2025)</h2>
+        <canvas id="perfChart" height="120"></canvas>
+        <div class="legend">
+          <span><span class="dot" style="background:rgba(106,168,255,.35)"></span>Tržby 2024</span>
+          <span><span class="dot" style="background:rgba(106,168,255,1)"></span>Tržby 2025</span>
+          <span><span class="dot" style="background:rgba(255,209,102,.35)"></span>PNO 2024</span>
+          <span><span class="dot" style="background:rgba(255,209,102,1)"></span>PNO 2025</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+      <h2>Interpretace</h2>
+      <ul>
+        <li>2025 drží podobnou úroveň tržeb při vyšším počtu prodejů → pravděpodobně nižší průměrná hodnota objednávky / jiný produktový mix.</li>
+        <li>PNO je v průměru mírně lepší než v roce 2024, výrazné rozdíly jsou hlavně v sezónních špičkách.</li>
+        <li>Pro čitelnost: tržby jsou na levé ose, PNO na pravé ose.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    Vygenerováno z exportů Google Ads (základní metriky) pro 2024 a 2025. Časové pásmo: Europe/Prague.
+  </footer>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    // Data (měsíční) – vloženo přímo z CSV exportů
+    const labels = ["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"];
+
+    // Tržby (CZK)
+    const rev24 = [391825.36,654831.46,548047.2,1054791.5,1371080.55,1958150.41,2718668.13,1251499.36,422764.51,673606.39,999002.72,1952861.81];
+    const rev25 = [576983.34,546914.1,1196858.18,1924884.32,2685861.33,810877.36,864520.84,1169858.25,456134.59,544665.8,786433.05,2196154.91];
+
+    // PNO (%)
+    const pno24 = [19.48,19.39,34.02,17.53,19.98,13.91,10.74,18.32,43.76,19.26,22.03,22.27];
+    const pno25 = [24.22,24.54,30.54,22.07,16.35,29.9,31.8,5.36,13.19,15.51,9.86,10.02];
+
+    const fmtCZK = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 });
+
+    // Zajistí rozumnou výšku grafu (a že se stránka „nenatáhne“)
+    const canvas = document.getElementById('perfChart');
+    const card = canvas.closest('.card');
+    const wrap = document.createElement('div');
+    wrap.style.height = '420px';
+    wrap.style.position = 'relative';
+    canvas.parentNode.insertBefore(wrap, canvas);
+    wrap.appendChild(canvas);
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+
+    // Pokud se Chart.js nenačte, zobrazí se fallback hláška
+    if (typeof Chart === 'undefined') {
+      wrap.innerHTML = '<div style="padding:12px;color:rgba(233,238,247,.85)">⚠️ Chart.js se nepodařilo načíst (CDN). Zkontroluj prosím připojení nebo povolení externích skriptů v preview.</div>';
+    } else {
+      new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Tržby 2024',
+              data: rev24,
+              yAxisID: 'y',
+              borderColor: 'rgba(106,168,255,.35)',
+              backgroundColor: 'rgba(106,168,255,.08)',
+              borderWidth: 2,
+              tension: 0.3,
+              pointRadius: 2,
+              pointHoverRadius: 5,
+              borderDash: [6, 5]
+            },
+            {
+              label: 'Tržby 2025',
+              data: rev25,
+              yAxisID: 'y',
+              borderColor: 'rgba(106,168,255,1)',
+              backgroundColor: 'rgba(106,168,255,.12)',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 2,
+              pointHoverRadius: 6
+            },
+            {
+              label: 'PNO 2024',
+              data: pno24,
+              yAxisID: 'y1',
+              borderColor: 'rgba(255,209,102,.35)',
+              backgroundColor: 'rgba(255,209,102,.08)',
+              borderWidth: 2,
+              tension: 0.3,
+              pointRadius: 2,
+              pointHoverRadius: 5,
+              borderDash: [6, 5]
+            },
+            {
+              label: 'PNO 2025',
+              data: pno25,
+              yAxisID: 'y1',
+              borderColor: 'rgba(255,209,102,1)',
+              backgroundColor: 'rgba(255,209,102,.12)',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 2,
+              pointHoverRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const label = ctx.dataset.label || '';
+                  if (ctx.dataset.yAxisID === 'y') return `${label}: ${fmtCZK.format(ctx.parsed.y)}`;
+                  return `${label}: ${ctx.parsed.y.toFixed(2).replace('.', ',')} %`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(255,255,255,.06)' },
+              ticks: { color: 'rgba(233,238,247,.85)' }
+            },
+            y: {
+              position: 'left',
+              grid: { color: 'rgba(255,255,255,.06)' },
+              ticks: {
+                color: 'rgba(233,238,247,.85)',
+                callback: (v) => fmtCZK.format(v)
+              },
+              title: { display: true, text: 'Tržby (CZK)', color: 'rgba(233,238,247,.85)' }
+            },
+            y1: {
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: {
+                color: 'rgba(233,238,247,.85)',
+                callback: (v) => `${Number(v).toFixed(0)} %`
+              },
+              title: { display: true, text: 'PNO (%)', color: 'rgba(233,238,247,.85)' }
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
